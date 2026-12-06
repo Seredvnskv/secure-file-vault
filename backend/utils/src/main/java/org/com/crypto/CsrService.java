@@ -16,8 +16,9 @@ import java.security.KeyPair;
 
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class CsrService {
-    public static PKCS10CertificationRequest generateCsr(KeyPair keys, String role) throws OperatorCreationException {
-        X500Name subject = new X500NameBuilder().addRDN(BCStyle.CN, role).build();
+
+    public static PKCS10CertificationRequest generateCsr(KeyPair keys, String name) throws OperatorCreationException {
+        X500Name subject = new X500NameBuilder().addRDN(BCStyle.CN, name).build();
         ContentSigner signer = new JcaContentSignerBuilder(Constants.ALGORITHM_SHA).setProvider(Constants.PROVIDER).build(keys.getPrivate());
         return new JcaPKCS10CertificationRequestBuilder(subject, keys.getPublic()).build(signer);
     }
